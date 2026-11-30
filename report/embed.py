@@ -1,7 +1,7 @@
 """Embed the Template and the Report's own Deneb specs into every Deneb visual of the Report.
 
 Each Calendar is the Template (template/calendar-heatmap/) written by the harness's
-`npm run template` with that Calendar's own field names and settings, so every Calendar carries
+`bun run template` with that Calendar's own field names and settings, so every Calendar carries
 the same Template revision and differs only in the settings listed here. The KPI strip, Sales by
 month, Top days and Day summary's week are the specs in report/specs/. Embedding goes through the deneb-pbir skill's
 deneb_spec.py, which keeps the legacy container signal names Deneb 1.9 needs. Run after any
@@ -45,7 +45,7 @@ SPECS = {
 
 
 def run(args, cwd=None):
-    result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, shell=(os.name == 'nt' and args[0] == 'npm'))
+    result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, shell=(os.name == 'nt' and args[0] == 'bun'))
     if result.returncode:
         raise SystemExit(f'{" ".join(args)} failed:\n{result.stdout}\n{result.stderr}')
     return result.stdout
@@ -66,7 +66,7 @@ if __name__ == '__main__':
     report_config = OUT / 'report-config.json'
     for (page, visual), (fields, settings) in CALENDARS.items():
         spec = OUT / f'{visual}.json'
-        args = ['npm', 'run', '-s', 'template', '--', '--out', str(spec), '--config-out', str(config)]
+        args = ['bun', 'run', '--silent', 'template', '--', '--out', str(spec), '--config-out', str(config)]
         for field in fields:
             args += ['--field', field]
         for option in REPORT + settings:

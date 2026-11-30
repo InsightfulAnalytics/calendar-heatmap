@@ -162,7 +162,7 @@ function leap2024(): Fixture {
 
 /**
  * The sales Calendar's own query rows for FY26, exported from the Report's model in Desktop by
- * report/desktop (npm run export-fixture): Date, the Days in Filter helper and Sales, one row per
+ * report/desktop (bun run export-fixture): Date, the Days in Filter helper and Sales, one row per
  * date from 1 Jul 2025 to 30 Jun 2026, blank sales as null. The shape the Report delivers. Read
  * only; a new export replaces the file.
  */

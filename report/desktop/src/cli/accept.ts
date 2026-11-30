@@ -1,9 +1,9 @@
 // The #27 end-to-end check on Daily overview: one Calendar drag, replayed in Desktop, drives the
 // whole page.
 //
-//   npm run accept -- [--out <folder>]
+//   bun run accept -- [--out <folder>]
 //
-// Connects through the debugging port (Desktop must already be running with it: npm run desktop --
+// Connects through the debugging port (Desktop must already be running with it: bun run desktop --
 // open), selects Daily overview and clears any Selection. Then:
 //   1. with no Selection, the KPI strip reads the FY26 values and every Calendar is at full strength;
 //   2. a drag from 7 July to 20 August 2025 on the sales Calendar sets the KPI strip's four headlines

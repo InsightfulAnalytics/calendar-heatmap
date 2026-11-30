@@ -120,13 +120,13 @@ visual is written.
 
 ## How it is tested
 
-- **The template seam** (`harness/`, `npm test`, 479 checks): the spec in headless Edge under
+- **The template seam** (`harness/`, `bun run test`, 479 checks): the spec in headless Edge under
   Vega 6.2 and 6.4 (Deneb 1.9 and 2.0) and in three time zones, with Deneb's own selection and
   highlight rules, plus the template library's offline checker.
 - **The report seam** (`report/seam.ps1`): validates the report, applies it in Desktop, refreshes
   twice with one data fingerprint, screenshots every page and runs a DAX tie-out of every number the
   report shows against queries straight over the fact tables.
-- **Acceptance in Desktop** (`report/desktop`, `npm run accept`, 15 checks): replays the drag,
+- **Acceptance in Desktop** (`report/desktop`, `bun run accept`, 15 checks): replays the drag,
   the background click, two hovers and a drill through in the running report and reads the
   results back.
 

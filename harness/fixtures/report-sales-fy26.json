@@ -1,5 +1,5 @@
 {
-  "about": "The sales Calendar's own query rows for FY26, exported from the Report's model in Power BI Desktop by report/desktop (npm run export-fixture). Its fields and their order are the Calendar's; dates are yyyy-mm-dd text; a blank measure value is null. Harness fixture 'report-sales-fy26'. Do not edit: export again.",
+  "about": "The sales Calendar's own query rows for FY26, exported from the Report's model in Power BI Desktop by report/desktop (bun run export-fixture). Its fields and their order are the Calendar's; dates are yyyy-mm-dd text; a blank measure value is null. Harness fixture 'report-sales-fy26'. Do not edit: export again.",
   "source": "report/Daily Sales.Report/definition/pages/dailyOverview/visuals/calendar/visual.json",
   "dateFilter": "TREATAS ( { \"FY26\" }, 'DimDate'[FYear] ), in place of the page's date filter",
   "query": [

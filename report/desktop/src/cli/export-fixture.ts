@@ -1,8 +1,8 @@
 // Exports the sales Calendar's own query rows for FY26 as a harness fixture: the rows the Report
 // delivers to the Calendar (date, the never-blank helper and sales), for the template seam.
 //
-//   npm run export-fixture              write harness/fixtures/report-sales-fy26.json
-//   npm run export-fixture -- --check   export again and fail unless the rows equal the file's
+//   bun run export-fixture              write harness/fixtures/report-sales-fy26.json
+//   bun run export-fixture -- --check   export again and fail unless the rows equal the file's
 //
 // The query is the Calendar's own: `pbir visuals query` builds it from the Calendar's visual.json
 // (its SUMMARIZECOLUMNS over the date column and the two measures, with the page's filters), and
@@ -91,7 +91,7 @@ function exportRows(): { query: string; fields: string[]; rows: Record<string, s
 /** One row per line, so a diff of two exports reads by date. */
 function serialise(e: ReturnType<typeof exportRows>): string {
   const head = {
-    about: "The sales Calendar's own query rows for FY26, exported from the Report's model in Power BI Desktop by report/desktop (npm run export-fixture). Its fields and their order are the Calendar's; dates are yyyy-mm-dd text; a blank measure value is null. Harness fixture 'report-sales-fy26'. Do not edit: export again.",
+    about: "The sales Calendar's own query rows for FY26, exported from the Report's model in Power BI Desktop by report/desktop (bun run export-fixture). Its fields and their order are the Calendar's; dates are yyyy-mm-dd text; a blank measure value is null. Harness fixture 'report-sales-fy26'. Do not edit: export again.",
     source: path.relative(PROJECT, CALENDAR_VISUAL).split(path.sep).join('/'),
     dateFilter: `${FY26_FILTER}, in place of the page's date filter`,
     query: e.query.split(/\r?\n/),
@@ -108,7 +108,7 @@ function serialise(e: ReturnType<typeof exportRows>): string {
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 
-if (desktopInstances(PBIP).length !== 1) fail(`expected one Desktop instance holding ${PBIP}; open it first (npm run desktop -- open)`);
+if (desktopInstances(PBIP).length !== 1) fail(`expected one Desktop instance holding ${PBIP}; open it first (bun run desktop -- open)`);
 const exported = exportRows();
 const text = serialise(exported);
 const rowsHash = sha(JSON.stringify(exported.rows));

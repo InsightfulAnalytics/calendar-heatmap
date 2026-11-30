@@ -1,4 +1,4 @@
-// npm run render -- --spec prototype --fixture prototype-sample [--size 1080x362] [--theme bi-nexus]
+// bun run render -- --spec prototype --fixture prototype-sample [--size 1080x362] [--theme bi-nexus]
 //   [--option name=value ...] [--vega 6.2|6.4] [--tz <zone>] [--date-delivery local|utc|text|epoch]
 //   [--check "<check>" ...]
 //
@@ -39,7 +39,7 @@ function fail(message: string): never {
   process.exit(2);
 }
 
-if (!values.spec || !values.fixture) fail(`usage: npm run render -- --spec <name|path.json> --fixture <name> [--size WxH] [--theme name] [--option k=v] [--vega 6.2|6.4] [--tz zone] [--date-delivery ${DATE_DELIVERIES.join('|')}] [--check "..."]`);
+if (!values.spec || !values.fixture) fail(`usage: bun run render -- --spec <name|path.json> --fixture <name> [--size WxH] [--theme name] [--option k=v] [--vega 6.2|6.4] [--tz zone] [--date-delivery ${DATE_DELIVERIES.join('|')}] [--check "..."]`);
 const size = /^(\d+)x(\d+)$/.exec(values.size ?? '');
 if (!size) fail(`--size must look like 1080x362, not '${values.size}'`);
 if (values.vega !== undefined && !VEGA_VERSIONS.includes(values.vega as VegaVersion)) fail(`--vega must be one of ${VEGA_VERSIONS.join(', ')}`);
