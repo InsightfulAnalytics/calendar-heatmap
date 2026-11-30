@@ -2,7 +2,7 @@
 // human, by replaying a viewer's gestures on the Calendar through remote debugging and reading what
 // the Calendar, its dataset, Deneb's editor and every other visual then show.
 //
-//   npm run probe -- [--out <folder>]
+//   bun run probe -- [--out <folder>]
 //
 // It closes any Desktop holding the PBIP (answering Don't save), starts it with the canvas
 // debugging port, and runs, in order: the baseline; the dataset and 1 July 2025 as the Calendar

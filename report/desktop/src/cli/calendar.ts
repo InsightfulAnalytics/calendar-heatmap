@@ -1,7 +1,7 @@
 // The #6 check: the sales Calendar in Desktop draws the page's fiscal year, FY26, whole and in
 // place, with its no-sales days as Empty days.
 //
-//   npm run calendar -- [--out <folder>]
+//   bun run calendar -- [--out <folder>]
 //
 // It connects to Desktop through the canvas debugging port (starting Desktop with it when needed,
 // as the card check does), clears any Selection with a background click, then reads every drawn

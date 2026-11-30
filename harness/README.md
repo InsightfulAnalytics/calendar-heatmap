@@ -16,11 +16,11 @@ expression resolves the way that cell's Deneb writes it (an ISO string under 2.0
 Run from this folder. Node 24 runs the TypeScript directly; the browser is the installed Edge.
 
 ```powershell
-npm install          # once: TypeScript, Playwright's library (no browser download), Vega 6.2 and 6.4
-npm test             # every check; one pass or fail line each; exits 1 on any failure
-npm run typecheck    # tsc --noEmit
-npm run template -- --out out/spec.json --option windowMode=fiscal   # the Template as Deneb's import leaves it
-npm run render -- --spec prototype --fixture base-2025 --size 1080x362 --theme bi-nexus `
+bun install          # once: TypeScript, Playwright's library (no browser download), Vega 6.2 and 6.4
+bun run test         # every check; one pass or fail line each; exits 1 on any failure
+bun run typecheck    # tsc --noEmit
+bun run template -- --out out/spec.json --option windowMode=fiscal   # the Template as Deneb's import leaves it
+bun run render -- --spec prototype --fixture base-2025 --size 1080x362 --theme bi-nexus `
   --option titleText=Revenue `
   --check "fill 2025-12-19 #113d77" --check "drag 2025-07-07 2025-08-20 selects 42"
 ```
@@ -45,7 +45,7 @@ embedded from that output with the deneb-pbir skill (the command is at the top o
 
 ## The standing gates
 
-`npm test` also runs two tools that live outside this repo on the Template, so every Template
+`bun run test` also runs two tools that live outside this repo on the Template, so every Template
 ticket passes them (`src/gates.ts`, checked in `test/template-package.test.ts`):
 
 - The Deneb template library's offline checker (`tools/check-templates.mjs` in the library clone,
@@ -180,7 +180,7 @@ Row order is row identity: row `i` is delivered as `__row__ = i`.
 
 `report-sales-fy26` is not generated here: it is the sales Calendar's own query rows for FY26
 (Date, Days in Filter, Sales; 365 rows, the 22 no-sales days as rows with `Sales` null), exported
-from the Report's model in Desktop by `npm run export-fixture` in `report/desktop` into
+from the Report's model in Desktop by `bun run export-fixture` in `report/desktop` into
 `fixtures/report-sales-fy26.json`. It is the shape the Report delivers. `test/report-export.test.ts`
 checks its fields against the Report's Calendar, its dates, its blank days and tie-out totals
 against literals from the report seam, its fingerprint, and that the Report's Calendar takes it in

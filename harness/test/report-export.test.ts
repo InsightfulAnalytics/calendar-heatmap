@@ -1,5 +1,5 @@
 // The Report-exported fixture ('report-sales-fy26'): the sales Calendar's own query rows for FY26,
-// exported from the Report's model in Desktop by report/desktop (npm run export-fixture). It is the
+// exported from the Report's model in Desktop by report/desktop (bun run export-fixture). It is the
 // shape the Report delivers: one row per date in the filter, the never-blank helper on every row,
 // and blank sales on the days with no sales rows. Expected values are literals from the report
 // seam's DAX tie-out (report/tieout.json) and from calendar arithmetic done here, never from the

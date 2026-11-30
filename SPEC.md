@@ -666,7 +666,7 @@ One seam cannot cover this work. Power BI Desktop cannot drive clicks and drags 
 visual, and a headless browser cannot see the model, the page interactions or the layout. So there
 are two seams, each at the highest point its deliverable allows. The library's offline checker and
 the deneb-pbir parse check are gates the template must also pass (see Prior art), not further seams,
-so no third harness is built. From #6 both run inside the harness's `npm test` on every Template
+so no third harness is built. From #6 both run inside the harness's `bun run test` on every Template
 ticket: the checker in all three harness time zones, with its SVG render read back so a day drawn
 on the wrong weekday fails even when the checker reports ok, and the parse check under the 1.9 and
 2.0 rules (`harness/src/gates.ts`).
@@ -677,7 +677,7 @@ on the wrong weekday fails even when the checker reports ok, and the parse check
    edge cases, plus rows exported from the working report's model by a calendar's own query, so the
    template is also tested on the shape the report delivers: every date present, some values blank.
    The first is `report-sales-fy26` (#5): the sales Calendar's query as pbir builds it from the
-   visual, with the page's date filter swapped for FY26, run in Desktop (`npm run export-fixture`
+   visual, with the page's date filter swapped for FY26, run in Desktop (`bun run export-fixture`
    in `report/desktop`; `--check` proves a second export is identical).
    Output: the rendered scene (which cells exist, where, in what colour, which labels) and the
    recorded host calls. Each apply call is checked the way Deneb handles it: rejected unless the
@@ -761,7 +761,7 @@ on the wrong weekday fails even when the checker reports ok, and the parse check
 
 - The prototype reproduces the calendar card at the top of Lumeric's Calendar Heatmap page and has
   been re-rendered in BI Nexus. The gating Desktop questions were answered on 2026-09-26 by #2,
-  without a human, by replaying gestures in Desktop through remote debugging (`npm run probe` in
+  without a human, by replaying gestures in Desktop through remote debugging (`bun run probe` in
   `report/desktop`; its screenshots and every reading are in `checklists/probe/screenshots/`). None
   is left unchecked and none forced a fallback, so Deneb's source at 1.9.1.0 and 2.0.0.0 was not
   needed for any answer. Each answer sits in the section it decides:

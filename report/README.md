@@ -12,7 +12,7 @@ extends. [SPEC.md](../SPEC.md) holds the decisions.
 | `seam.ps1` | The report seam loop, below |
 | `tieout.json` | The DAX tie-out suite the loop runs, with its fixed set of filters. Later tickets add checks here |
 | `validate-model.ps1` | The model's offline TMDL round trip, run by the loop before Desktop applies anything |
-| `desktop/` | The Desktop driver: replays gestures in Desktop through remote debugging, the #2 probe, the #6 Calendar check, the fixture export and the #27 acceptance check (`npm run accept`). See "Gestures in Desktop" below |
+| `desktop/` | The Desktop driver: replays gestures in Desktop through remote debugging, the #2 probe, the #6 Calendar check, the fixture export and the #27 acceptance check (`bun run accept`). See "Gestures in Desktop" below |
 | `embed.py`, `layout.py`, `specs/` | Write every Deneb visual, and the frame's layout and container formatting (see "The pages") |
 
 ## The model
@@ -183,20 +183,20 @@ gestures, a right click and a background click all replayed, and Deneb's editor 
 `desktop/` is a small Node package (Node 24 runs its TypeScript directly). Run from that folder:
 
 ```powershell
-npm install                          # once: Playwright's library (no browser download) and TypeScript
-npm run desktop -- open              # start Desktop on the PBIP with the debugging port 9339
-npm run desktop -- open --plain      # start it without a port
-npm run desktop -- save              # save through the title bar Save button
-npm run desktop -- close             # close it, answering the save prompt with Don't save
-npm run probe                        # the #2 probe, end to end (below)
-npm run accept                       # the #27 acceptance check: one drag, a hover and a drill through on Daily overview
-npm run look -- --page "By region"   # select a page and print what each visual draws
-npm run cards                        # the #5 card check (retired: its native cards were replaced by the KPI strip)
-npm run calendar                     # the #6 Calendar check (below)
-npm run export-fixture               # the sales Calendar's FY26 rows as a harness fixture (below)
-npm run export-fixture -- --check    # export again; fail unless identical to the committed fixture
-npm test                             # offline checks, no Desktop needed
-npm run typecheck
+bun install                          # once: Playwright's library (no browser download) and TypeScript
+bun run desktop -- open              # start Desktop on the PBIP with the debugging port 9339
+bun run desktop -- open --plain      # start it without a port
+bun run desktop -- save              # save through the title bar Save button
+bun run desktop -- close             # close it, answering the save prompt with Don't save
+bun run probe                        # the #2 probe, end to end (below)
+bun run accept                       # the #27 acceptance check: one drag, a hover and a drill through on Daily overview
+bun run look -- --page "By region"   # select a page and print what each visual draws
+bun run cards                        # the #5 card check (retired: its native cards were replaced by the KPI strip)
+bun run calendar                     # the #6 Calendar check (below)
+bun run export-fixture               # the sales Calendar's FY26 rows as a harness fixture (below)
+bun run export-fixture -- --check    # export again; fail unless identical to the committed fixture
+bun run test                         # offline checks, no Desktop needed
+bun run typecheck
 ```
 
 The recipe, which `src/desktop.ts` implements:
@@ -240,7 +240,7 @@ DAX for the expected values goes through `pbir model -q` exactly as the seam loo
 
 ### The #2 probe
 
-`npm run probe -- [--out <folder>]` answers every gating Desktop question on this Report without a
+`bun run probe -- [--out <folder>]` answers every gating Desktop question on this Report without a
 human, and writes its screenshots and `probe.json` (every answer and every check) to `--out`, by
 default `checklists/probe/screenshots/`. It closes any Desktop on the PBIP (Don't save), opens it
 with the port, and checks the baseline, the dataset and 1 July 2025 as received, the drag, the
@@ -256,13 +256,13 @@ next ticket that needs it.
 
 The probe reads dates in the machine's own time zone only. **Never change Windows' time zone** to
 read another one (Tim, 2026-09-26): other zones are proved in the harness only. The probe checks at
-the end that the zone is the one it started in, and `npm test` fails if any script here sets the
+the end that the zone is the one it started in, and `bun run test` fails if any script here sets the
 zone. #2's first probe run did switch Windows to Pacific Time after this was decided; see the
 project LEARNINGS.
 
 ### The #5 card check
 
-`npm run cards -- [--out <folder>]` connects through the debugging port (starting Desktop with it
+`bun run cards -- [--out <folder>]` connects through the debugging port (starting Desktop with it
 when needed), then reads Total sales, Mean per day, Peak day, Active days and Days in filter off the
 canvas: with no Selection, after a drag from 7 July to 20 August 2025 replayed on the Calendar, and
 after a background click. Each reading must equal the value worked out from independent DAX over
@@ -274,7 +274,7 @@ and `cards.json` go to `--out`, by default `evidence/05-sales-model/`; #6's reru
 
 ### The #6 Calendar check
 
-`npm run calendar -- [--out <folder>]` connects the same way, clears any Selection with a
+`bun run calendar -- [--out <folder>]` connects the same way, clears any Selection with a
 background click, and reads every drawn day off the Calendar's SVG: its date, its box and its fill.
 It checks that the Calendar draws exactly the 365 FY26 days, 1 July 2025 in the first week column
 and 30 June 2026 in the last, each day in its weekday's row (Monday at the top) and its week's
@@ -285,7 +285,7 @@ the Sales rows. The screenshot and `calendar.json` go to `--out`, by default
 
 ### The Report-exported fixture
 
-`npm run export-fixture` writes `harness/fixtures/report-sales-fy26.json`, the harness fixture
+`bun run export-fixture` writes `harness/fixtures/report-sales-fy26.json`, the harness fixture
 `report-sales-fy26`: the sales Calendar's own query (`pbir visuals query` on the Calendar, its
 SUMMARIZECOLUMNS over the date and the two measures) with the page's date filter swapped for FY26,
 run in Desktop through `pbir model -q`. Each column takes the name the Calendar gives it, in the
