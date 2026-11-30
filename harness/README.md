@@ -19,8 +19,8 @@ Run from this folder. Node 24 runs the TypeScript directly; the browser is the i
 bun install          # once: TypeScript, Playwright's library (no browser download), Vega 6.2 and 6.4
 bun run test         # every check; one pass or fail line each; exits 1 on any failure
 bun run typecheck    # tsc --noEmit
-bun run template -- --out out/spec.json --option windowMode=fiscal   # the Template as Deneb's import leaves it
-bun run render -- --spec prototype --fixture base-2025 --size 1080x362 --theme bi-nexus `
+bun run template --out out/spec.json --option windowMode=fiscal   # the Template as Deneb's import leaves it
+bun run render --spec prototype --fixture base-2025 --size 1080x362 --theme bi-nexus `
   --option titleText=Revenue `
   --check "fill 2025-12-19 #113d77" --check "drag 2025-07-07 2025-08-20 selects 42"
 ```

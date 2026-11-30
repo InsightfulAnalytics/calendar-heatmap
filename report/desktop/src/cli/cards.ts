@@ -1,7 +1,7 @@
 // The #5 check: the four native KPI cards on Daily overview (Total sales, Mean per day, Peak day and
 // Active days) follow a Calendar Selection, at their tie-out values, and nothing is left filtered.
 //
-//   bun run cards -- [--out <folder>]
+//   bun run cards [--out <folder>]
 //
 // It connects to Desktop through the canvas debugging port, starting Desktop with it when needed
 // (closing a Desktop that holds the PBIP without the port, answering Don't save). Then, reading every

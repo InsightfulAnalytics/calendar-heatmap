@@ -2,7 +2,7 @@
 // delivers to the Calendar (date, the never-blank helper and sales), for the template seam.
 //
 //   bun run export-fixture              write harness/fixtures/report-sales-fy26.json
-//   bun run export-fixture -- --check   export again and fail unless the rows equal the file's
+//   bun run export-fixture --check   export again and fail unless the rows equal the file's
 //
 // The query is the Calendar's own: `pbir visuals query` builds it from the Calendar's visual.json
 // (its SUMMARIZECOLUMNS over the date column and the two measures, with the page's filters), and
@@ -108,7 +108,7 @@ function serialise(e: ReturnType<typeof exportRows>): string {
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 
-if (desktopInstances(PBIP).length !== 1) fail(`expected one Desktop instance holding ${PBIP}; open it first (bun run desktop -- open)`);
+if (desktopInstances(PBIP).length !== 1) fail(`expected one Desktop instance holding ${PBIP}; open it first (bun run desktop open)`);
 const exported = exportRows();
 const text = serialise(exported);
 const rowsHash = sha(JSON.stringify(exported.rows));

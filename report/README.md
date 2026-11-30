@@ -184,17 +184,17 @@ gestures, a right click and a background click all replayed, and Deneb's editor 
 
 ```powershell
 bun install                          # once: Playwright's library (no browser download) and TypeScript
-bun run desktop -- open              # start Desktop on the PBIP with the debugging port 9339
-bun run desktop -- open --plain      # start it without a port
-bun run desktop -- save              # save through the title bar Save button
-bun run desktop -- close             # close it, answering the save prompt with Don't save
+bun run desktop open              # start Desktop on the PBIP with the debugging port 9339
+bun run desktop open --plain      # start it without a port
+bun run desktop save              # save through the title bar Save button
+bun run desktop close             # close it, answering the save prompt with Don't save
 bun run probe                        # the #2 probe, end to end (below)
 bun run accept                       # the #27 acceptance check: one drag, a hover and a drill through on Daily overview
-bun run look -- --page "By region"   # select a page and print what each visual draws
+bun run look --page "By region"   # select a page and print what each visual draws
 bun run cards                        # the #5 card check (retired: its native cards were replaced by the KPI strip)
 bun run calendar                     # the #6 Calendar check (below)
 bun run export-fixture               # the sales Calendar's FY26 rows as a harness fixture (below)
-bun run export-fixture -- --check    # export again; fail unless identical to the committed fixture
+bun run export-fixture --check    # export again; fail unless identical to the committed fixture
 bun run test                         # offline checks, no Desktop needed
 bun run typecheck
 ```
@@ -240,7 +240,7 @@ DAX for the expected values goes through `pbir model -q` exactly as the seam loo
 
 ### The #2 probe
 
-`bun run probe -- [--out <folder>]` answers every gating Desktop question on this Report without a
+`bun run probe [--out <folder>]` answers every gating Desktop question on this Report without a
 human, and writes its screenshots and `probe.json` (every answer and every check) to `--out`, by
 default `checklists/probe/screenshots/`. It closes any Desktop on the PBIP (Don't save), opens it
 with the port, and checks the baseline, the dataset and 1 July 2025 as received, the drag, the
@@ -262,7 +262,7 @@ project LEARNINGS.
 
 ### The #5 card check
 
-`bun run cards -- [--out <folder>]` connects through the debugging port (starting Desktop with it
+`bun run cards [--out <folder>]` connects through the debugging port (starting Desktop with it
 when needed), then reads Total sales, Mean per day, Peak day, Active days and Days in filter off the
 canvas: with no Selection, after a drag from 7 July to 20 August 2025 replayed on the Calendar, and
 after a background click. Each reading must equal the value worked out from independent DAX over
@@ -274,7 +274,7 @@ and `cards.json` go to `--out`, by default `evidence/05-sales-model/`; #6's reru
 
 ### The #6 Calendar check
 
-`bun run calendar -- [--out <folder>]` connects the same way, clears any Selection with a
+`bun run calendar [--out <folder>]` connects the same way, clears any Selection with a
 background click, and reads every drawn day off the Calendar's SVG: its date, its box and its fill.
 It checks that the Calendar draws exactly the 365 FY26 days, 1 July 2025 in the first week column
 and 30 June 2026 in the last, each day in its weekday's row (Monday at the top) and its week's
