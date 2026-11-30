@@ -1,4 +1,4 @@
-// bun run template -- --out <spec.json> [--config-out <config.json>] [--field __0__=Date ...]
+// bun run template --out <spec.json> [--config-out <config.json>] [--field __0__=Date ...]
 //   [--option name=value ...]
 //
 // Writes the Template as Deneb's import leaves it, ready for the deneb-pbir skill's embed: usermeta
@@ -7,7 +7,7 @@
 // spec and the config apart). The root $schema stays for editors; embed strips it. This is how the
 // Report's Calendar is embedded:
 //
-//   bun run template -- --out out/report-calendar.json --config-out out/report-calendar.config.json `
+//   bun run template --out out/report-calendar.json --config-out out/report-calendar.config.json `
 //     --option windowMode=fiscal --option fiscalStartMonth=7 --option everyDateHasRow=true
 //   python <deneb-pbir>/scripts/deneb_spec.py embed "<calendar visual.json>" `
 //     --spec out/report-calendar.json --config out/report-calendar.config.json
@@ -39,7 +39,7 @@ const parseValue = (text: string): Json => {
   try { return JSON.parse(text) as Json; } catch { return text; }
 };
 
-if (!values.out) fail('usage: bun run template -- --out <spec.json> [--config-out <config.json>] [--field __0__=Name ...] [--option name=value ...]');
+if (!values.out) fail('usage: bun run template --out <spec.json> [--config-out <config.json>] [--field __0__=Name ...] [--option name=value ...]');
 const fields = Object.fromEntries(readTemplate(TEMPLATE_FILE).fields.map((f) => [f.key, f.name]));
 for (const [key, name] of pairs(values.field ?? [], 'field')) fields[key] = name;
 const options = Object.fromEntries(pairs(values.option ?? [], 'option').map(([k, v]) => [k, parseValue(v)]));

@@ -1,4 +1,4 @@
-// bun run look -- [--page "<page tab name>"] [--out <file.png>] [--wait <seconds>]
+// bun run look [--page "<page tab name>"] [--out <file.png>] [--wait <seconds>]
 //
 // Connects through the debugging port, selects a page by its tab (when given), waits until every
 // visual on it has stopped changing, then screenshots the report view and prints each visual
